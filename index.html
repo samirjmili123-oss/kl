@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carte des Talents - Défi National</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f9ff;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #1a5fb4 0%, #2d87c8 100%);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            border-radius: 0 0 15px 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+        
+        .logo i {
+            font-size: 2.5rem;
+        }
+        
+        .logo h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+        }
+        
+        .tagline {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .national-challenge-badge {
+            display: inline-block;
+            background-color: #ffcc00;
+            color: #1a5fb4;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-top: 10px;
+            font-size: 0.9rem;
+        }
+        
+        .app-container {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+        
+        @media (min-width: 992px) {
+            .app-container {
+                flex-direction: row;
+            }
+        }
+        
+        .input-section, .output-section {
+            background-color: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+        }
+        
+        .input-section {
+            flex: 1;
+        }
+        
+        .output-section {
+            flex: 2;
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            color: #1a5fb4;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #eaeaea;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-title i {
+            font-size: 1.3rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #444;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #1a5fb4;
+        }
+        
+        .skills-input {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .skills-input input {
+            flex: 1;
+        }
+        
+        .skills-input button {
+            background-color: #1a5fb4;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 0 20px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .skills-input button:hover {
+            background-color: #0d4a9e;
+        }
+        
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .skill-tag {
+            background-color: #e8f1ff;
+            color: #1a5fb4;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .skill-tag .remove {
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+        
+        .level-indicator {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .level-dot {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: #e0e0e0;
+            cursor: pointer;
+        }
+        
+        .level-dot.active {
+            background-color: #1a5fb4;
+        }
+        
+        .level-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 5px;
+            font-size: 0.8rem;
+            color: #777;
+        }
+        
+        .submit-btn {
+            background: linear-gradient(to right, #1a5fb4, #2d87c8);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(26, 95, 180, 0.2);
+        }
+        
+        .talent-map-container {
+            height: 500px;
+            position: relative;
+            border: 1px solid #eaeaea;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .talent-node {
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            z-index: 2;
+        }
+        
+        .talent-node:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+        }
+        
+        .talent-node i {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        
+        .talent-node.core {
+            width: 150px;
+            height: 150px;
+            background: radial-gradient(circle, #1a5fb4 0%, #0d4a9e 100%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+        }
+        
+        .connections {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+        
+        .connection-line {
+            stroke: #1a5fb4;
+            stroke-width: 2;
+            opacity: 0.6;
+        }
+        
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+            justify-content: center;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+        
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+        }
+        
+        .instructions {
+            background-color: #f0f7ff;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 2rem;
+            border-left: 4px solid #1a5fb4;
+        }
+        
+        .instructions h3 {
+            color: #1a5fb4;
+            margin-bottom: 10px;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #eaeaea;
+            color: #777;
+            font-size: 0.9rem;
+        }
+        
+        .demo-profiles {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .demo-profile-btn {
+            background-color: #f0f7ff;
+            border: 1px solid #c2d9ff;
+            border-radius: 6px;
+            padding: 8px 15px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+        
+        .demo-profile-btn:hover {
+            background-color: #d9e8ff;
+        }
+        
+        @media (max-width: 768px) {
+            .logo h1 {
+                font-size: 1.8rem;
+            }
+            
+            .talent-map-container {
+                height: 400px;
+            }
+            
+            .talent-node {
+                width: 100px;
+                height: 100px;
+                font-size: 0.9rem;
+            }
+            
+            .talent-node.core {
+                width: 130px;
+                height: 130px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-users"></i>
+                <h1>Carte des Talents</h1>
+            </div>
+            <p class="tagline">Décrivez vos compétences, talents et projets. L'outil génère automatiquement votre carte des talents intégrée au Défi National.</p>
+            <div class="national-challenge-badge">
+                <i class="fas fa-flag"></i> Intégré au Défi National
+            </div>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="app-container">
+            <section class="input-section">
+                <h2 class="section-title"><i class="fas fa-edit"></i> Votre Profil</h2>
+                
+                <div class="form-group">
+                    <label for="name">Nom et Prénom</label>
+                    <input type="text" id="name" placeholder="Votre nom complet">
+                </div>
+                
+                <div class="form-group">
+                    <label for="domain">Domaine Principal</label>
+                    <select id="domain">
+                        <option value="">Sélectionnez votre domaine</option>
+                        <option value="tech">Technologie & Numérique</option>
+                        <option value="art">Arts & Création</option>
+                        <option value="science">Sciences & Recherche</option>
+                        <option value="business">Entreprise & Management</option>
+                        <option value="social">Social & Éducation</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Compétences Techniques</label>
+                    <div class="skills-input">
+                        <input type="text" id="skill-input" placeholder="Ex: Python, Design, Marketing">
+                        <button id="add-skill"><i class="fas fa-plus"></i></button>
+                    </div>
+                    <div class="skill-tags" id="skill-tags">
+                        <!-- Les compétences ajoutées apparaîtront ici -->
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Compétences Linguistiques</label>
+                    <div class="skill-tags" id="language-tags">
+                        <span class="skill-tag">Français <span class="remove" data-lang="fr">×</span></span>
+                        <span class="skill-tag">Anglais <span class="remove" data-lang="en">×</span></span>
+                    </div>
+                    <div class="skills-input">
+                        <input type="text" id="language-input" placeholder="Ajouter une langue">
+                        <select id="language-level">
+                            <option value="1">Débutant</option>
+                            <option value="2">Intermédiaire</option>
+                            <option value="3" selected>Avancé</option>
+                            <option value="4">Courant</option>
+                            <option value="5">Natif</option>
+                        </select>
+                        <button id="add-language"><i class="fas fa-plus"></i></button>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Talents Personnels</label>
+                    <div class="skills-input">
+                        <input type="text" id="talent-input" placeholder="Ex: Leadership, Créativité, Résolution de problèmes">
+                        <button id="add-talent"><i class="fas fa-plus"></i></button>
+                    </div>
+                    <div class="skill-tags" id="talent-tags">
+                        <!-- Les talents ajoutés apparaîtront ici -->
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="projects">Projets Personnels</label>
+                    <textarea id="projects" rows="4" placeholder="Décrivez vos projets personnels ou professionnels..."></textarea>
+                </div>
+                
+                <div class="demo-profiles">
+                    <p style="width:100%; margin-bottom:5px; font-size:0.9rem; color:#666;">Profils de démonstration:</p>
+                    <button class="demo-profile-btn" data-profile="tech">Profil Tech</button>
+                    <button class="demo-profile-btn" data-profile="creative">Profil Créatif</button>
+                    <button class="demo-profile-btn" data-profile="business">Profil Business</button>
+                </div>
+                
+                <button class="submit-btn" id="generate-map">
+                    <i class="fas fa-map"></i> Générer ma Carte des Talents
+                </button>
+            </section>
+            
+            <section class="output-section">
+                <h2 class="section-title"><i class="fas fa-map-marked-alt"></i> Carte de vos Talents</h2>
+                
+                <div class="talent-map-container">
+                    <svg class="connections" id="connections"></svg>
+                    
+                    <div class="talent-node core" id="core-node" style="top: 50%; left: 50%;">
+                        <i class="fas fa-user"></i>
+                        <div id="user-name">Votre Nom</div>
+                        <div id="user-domain" style="font-size:0.8rem;">Domaine</div>
+                    </div>
+                    
+                    <!-- Les nœuds de talents seront ajoutés dynamiquement ici -->
+                </div>
+                
+                <div class="legend">
+                    <div class="legend-item">
+                        <div class="legend-color" style="background-color: #1a5fb4;"></div>
+                        <span>Compétences Techniques</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background-color: #2d87c8;"></div>
+                        <span>Talents Personnels</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background-color: #34b3b3;"></div>
+                        <span>Langues</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background-color: #ff9900;"></div>
+                        <span>Projets</span>
+                    </div>
+                </div>
+                
+                <div class="instructions">
+                    <h3><i class="fas fa-info-circle"></i> Comment utiliser la carte</h3>
+                    <p>La carte présente visuellement vos compétences et talents. Le nœud central représente votre profil, et les nœuds satellites représentent vos différentes compétences regroupées par catégories. Cliquez sur un nœud pour voir plus de détails.</p>
+                    <p><strong>Intégration au Défi National:</strong> Votre carte sera visible dans le répertoire national des talents et pourra être mise en relation avec des projets correspondant à vos compétences.</p>
+                </div>
+            </section>
+        </div>
+        
+        <footer>
+            <p>Plateforme Carte des Talents - Défi National | Prototype développé pour démontrer le concept</p>
+            <p>© 2023 - Tous droits réservés</p>
+        </footer>
+    </div>
+    
+    <script>
+        // Données de l'utilisateur
+        let userSkills = [];
+        let userLanguages = [
+            { name: "Français", level: 5 },
+            { name: "Anglais", level: 3 }
+        ];
+        let userTalents = [];
+        let userProjects = "";
+        
+        // Couleurs pour les différentes catégories
+        const categoryColors = {
+            "tech": "#1a5fb4",
+            "talent": "#2d87c8", 
+            "language": "#34b3b3",
+            "project": "#ff9900"
+        };
+        
+        // Icônes pour les différentes catégories
+        const categoryIcons = {
+            "tech": "fas fa-code",
+            "talent": "fas fa-star",
+            "language": "fas fa-globe",
+            "project": "fas fa-project-diagram"
+        };
+        
+        // Initialisation
+        document.addEventListener('DOMContentLoaded', function() {
+            // Éléments DOM
+            const skillInput = document.getElementById('skill-input');
+            const addSkillBtn = document.getElementById('add-skill');
+            const skillTags = document.getElementById('skill-tags');
+            const languageInput = document.getElementById('language-input');
+            const languageLevel = document.getElementById('language-level');
+            const addLanguageBtn = document.getElementById('add-language');
+            const languageTags = document.getElementById('language-tags');
+            const talentInput = document.getElementById('talent-input');
+            const addTalentBtn = document.getElementById('add-talent');
+            const talentTags = document.getElementById('talent-tags');
+            const projectsInput = document.getElementById('projects');
+            const generateMapBtn = document.getElementById('generate-map');
+            const demoProfileBtns = document.querySelectorAll('.demo-profile-btn');
+            
+            // Ajouter une compétence
+            addSkillBtn.addEventListener('click', function() {
+                addSkill();
+            });
+            
+            skillInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    addSkill();
+                }
+            });
+            
+            // Ajouter une langue
+            addLanguageBtn.addEventListener('click', function() {
+                addLanguage();
+            });
+            
+            languageInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    addLanguage();
+                }
+            });
+            
+            // Ajouter un talent
+            addTalentBtn.addEventListener('click', function() {
+                addTalent();
+            });
+            
+            talentInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    addTalent();
+                }
+            });
+            
+            // Générer la carte
+            generateMapBtn.addEventListener('click', function() {
+                generateTalentMap();
+            });
+            
+            // Gérer les profils de démonstration
+            demoProfileBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    loadDemoProfile(this.dataset.profile);
+                });
+            });
+            
+            // Fonction pour ajouter une compétence
+            function addSkill() {
+                const skill = skillInput.value.trim();
+                if (skill && !userSkills.includes(skill)) {
+                    userSkills.push(skill);
+                    updateSkillTags();
+                    skillInput.value = '';
+                }
+            }
+            
+            // Fonction pour ajouter une langue
+            function addLanguage() {
+                const language = languageInput.value.trim();
+                const level = parseInt(languageLevel.value);
+                if (language && !userLanguages.some(l => l.name === language)) {
+                    userLanguages.push({ name: language, level: level });
+                    updateLanguageTags();
+                    languageInput.value = '';
+                }
+            }
+            
+            // Fonction pour ajouter un talent
+            function addTalent() {
+                const talent = talentInput.value.trim();
+                if (talent && !userTalents.includes(talent)) {
+                    userTalents.push(talent);
+                    updateTalentTags();
+                    talentInput.value = '';
+                }
+            }
+            
+            // Mettre à jour l'affichage des compétences
+            function updateSkillTags() {
+                skillTags.innerHTML = '';
+                userSkills.forEach(skill => {
+                    const tag = document.createElement('span');
+                    tag.className = 'skill-tag';
+                    tag.innerHTML = `${skill} <span class="remove" data-skill="${skill}">×</span>`;
+                    skillTags.appendChild(tag);
+                });
+                
+                // Ajouter les écouteurs d'événements pour supprimer
+                document.querySelectorAll('#skill-tags .remove').forEach(removeBtn => {
+                    removeBtn.addEventListener('click', function() {
+                        const skillToRemove = this.dataset.skill;
+                        userSkills = userSkills.filter(s => s !== skillToRemove);
+                        updateSkillTags();
+                    });
+                });
+            }
+            
+            // Mettre à jour l'affichage des langues
+            function updateLanguageTags() {
+                languageTags.innerHTML = '';
+                userLanguages.forEach(language => {
+                    const tag = document.createElement('span');
+                    tag.className = 'skill-tag';
+                    tag.innerHTML = `${language.name} (${getLevelText(language.level)}) <span class="remove" data-lang="${language.name}">×</span>`;
+                    languageTags.appendChild(tag);
+                });
+                
+                // Ajouter les écouteurs d'événements pour supprimer
+                document.querySelectorAll('#language-tags .remove').forEach(removeBtn => {
+                    removeBtn.addEventListener('click', function() {
+                        const langToRemove = this.dataset.lang;
+                        userLanguages = userLanguages.filter(l => l.name !== langToRemove);
+                        updateLanguageTags();
+                    });
+                });
+            }
+            
+            // Mettre à jour l'affichage des talents
+            function updateTalentTags() {
+                talentTags.innerHTML = '';
+                userTalents.forEach(talent => {
+                    const tag = document.createElement('span');
+                    tag.className = 'skill-tag';
+                    tag.innerHTML = `${talent} <span class="remove" data-talent="${talent}">×</span>`;
+                    talentTags.appendChild(tag);
+                });
+                
+                // Ajouter les écouteurs d'événements pour supprimer
+                document.querySelectorAll('#talent-tags .remove').forEach(removeBtn => {
+                    removeBtn.addEventListener('click', function() {
+                        const talentToRemove = this.dataset.talent;
+                        userTalents = userTalents.filter(t => t !== talentToRemove);
+                        updateTalentTags();
+                    });
+                });
+            }
+            
+            // Obtenir le texte du niveau de langue
+            function getLevelText(level) {
+                const levels = ["Débutant", "Intermédiaire", "Avancé", "Courant", "Natif"];
+                return levels[level - 1] || "Inconnu";
+            }
+            
+            // Charger un profil de démonstration
+            function loadDemoProfile(profileType) {
+                // Réinitialiser les données
+                userSkills = [];
+                userLanguages = [{ name: "Français", level: 5 }];
+                userTalents = [];
+                
+                // Remplir selon le type de profil
+                if (profileType === "tech") {
+                    document.getElementById('name').value = "Alexandre Martin";
+                    document.getElementById('domain').value = "tech";
+                    userSkills = ["Python", "JavaScript", "React", "Node.js", "Machine Learning"];
+                    userLanguages.push({ name: "Anglais", level: 4 });
+                    userTalents = ["Résolution de problèmes", "Pensée analytique", "Adaptabilité"];
+                    document.getElementById('projects').value = "Développement d'une application de gestion de projet pour une startup. Participation à un hackathon sur l'IA avec création d'un chatbot.";
+                } 
+                else if (profileType === "creative") {
+                    document.getElementById('name').value = "Sophie Dubois";
+                    document.getElementById('domain').value = "art";
+                    userSkills = ["Design Graphique", "UI/UX", "Illustration", "Photographie", "Adobe Creative Suite"];
+                    userLanguages.push({ name: "Anglais", level: 3 }, { name: "Espagnol", level: 2 });
+                    userTalents = ["Créativité", "Sens de l'esthétique", "Empathie"];
+                    document.getElementById('projects').value = "Création d'une identité visuelle pour une association locale. Exposition de photographies dans une galerie. Design d'une application mobile pour artistes.";
+                }
+                else if (profileType === "business") {
+                    document.getElementById('name').value = "Thomas Leroy";
+                    document.getElementById('domain').value = "business";
+                    userSkills = ["Marketing Digital", "Stratégie d'entreprise", "Gestion de projet", "Analyse de données"];
+                    userLanguages.push({ name: "Anglais", level: 5 }, { name: "Allemand", level: 2 });
+                    userTalents = ["Leadership", "Négociation", "Prise de décision"];
+                    document.getElementById('projects').value = "Lancement d'une startup dans le domaine de l'économie circulaire. Organisation d'un événement entrepreneurial régional avec 300 participants.";
+                }
+                
+                // Mettre à jour l'affichage
+                updateSkillTags();
+                updateLanguageTags();
+                updateTalentTags();
+                
+                // Générer la carte automatiquement
+                setTimeout(() => generateTalentMap(), 300);
+            }
+            
+            // Générer la carte des talents
+            function generateTalentMap() {
+                // Mettre à jour le projet utilisateur
+                userProjects = projectsInput.value;
+                
+                // Mettre à jour le nœud central
+                const userName = document.getElementById('name').value || "Votre Nom";
+                const userDomain = document.getElementById('domain').options[document.getElementById('domain').selectedIndex].text;
+                
+                document.getElementById('user-name').textContent = userName;
+                document.getElementById('user-domain').textContent = userDomain !== "Sélectionnez votre domaine" ? userDomain : "Domaine";
+                
+                // Nettoyer la carte existante (sauf le nœud central)
+                const talentMap = document.querySelector('.talent-map-container');
+                const existingNodes = document.querySelectorAll('.talent-node:not(.core)');
+                existingNodes.forEach(node => node.remove());
+                
+                // Nettoyer les connexions existantes
+                document.getElementById('connections').innerHTML = '';
+                
+                // Variables pour le positionnement
+                const centerX = talentMap.offsetWidth / 2;
+                const centerY = talentMap.offsetHeight / 2;
+                const radius = Math.min(centerX, centerY) * 0.7;
+                
+                // Générer les nœuds pour les compétences
+                const allNodes = [];
+                
+                // Compétences techniques
+                if (userSkills.length > 0) {
+                    const angleStep = (2 * Math.PI) / userSkills.length;
+                    userSkills.forEach((skill, index) => {
+                        const angle = angleStep * index;
+                        const x = centerX + radius * Math.cos(angle) * 0.8;
+                        const y = centerY + radius * Math.sin(angle) * 0.8;
+                        
+                        createTalentNode(skill, "tech", x, y, allNodes);
+                    });
+                }
+                
+                // Talents personnels
+                if (userTalents.length > 0) {
+                    const angleStep = (2 * Math.PI) / userTalents.length;
+                    userTalents.forEach((talent, index) => {
+                        const angle = angleStep * index + 0.3; // Décalage pour éviter la superposition
+                        const x = centerX + radius * Math.cos(angle) * 1.1;
+                        const y = centerY + radius * Math.sin(angle) * 1.1;
+                        
+                        createTalentNode(talent, "talent", x, y, allNodes);
+                    });
+                }
+                
+                // Langues
+                if (userLanguages.length > 0) {
+                    const angleStep = (2 * Math.PI) / userLanguages.length;
+                    userLanguages.forEach((language, index) => {
+                        const angle = angleStep * index + 0.6; // Décalage supplémentaire
+                        const x = centerX + radius * Math.cos(angle) * 0.6;
+                        const y = centerY + radius * Math.sin(angle) * 0.6;
+                        
+                        const levelText = getLevelText(language.level);
+                        createTalentNode(`${language.name} (${levelText})`, "language", x, y, allNodes);
+                    });
+                }
+                
+                // Projets (un seul nœud représentatif)
+                if (userProjects.trim() !== "") {
+                    const x = centerX + radius * Math.cos(0.9) * 1.3;
+                    const y = centerY + radius * Math.sin(0.9) * 1.3;
+                    
+                    createTalentNode("Projets", "project", x, y, allNodes);
+                }
+                
+                // Créer des connexions entre le nœud central et tous les nœuds satellites
+                allNodes.forEach(node => {
+                    createConnection(centerX, centerY, node.x, node.y, categoryColors[node.category]);
+                });
+                
+                // Ajouter des écouteurs d'événements aux nœuds
+                document.querySelectorAll('.talent-node:not(.core)').forEach(node => {
+                    node.addEventListener('click', function() {
+                        const nodeType = this.dataset.category;
+                        const nodeName = this.querySelector('div').textContent;
+                        
+                        let details = "";
+                        if (nodeType === "tech") {
+                            details = `Compétence technique: ${nodeName}`;
+                        } else if (nodeType === "talent") {
+                            details = `Talent personnel: ${nodeName}`;
+                        } else if (nodeType === "language") {
+                            details = `Langue: ${nodeName}`;
+                        } else if (nodeType === "project") {
+                            details = `Projets: ${userProjects.substring(0, 100)}${userProjects.length > 100 ? '...' : ''}`;
+                        }
+                        
+                        alert(details);
+                    });
+                });
+            }
+            
+            // Créer un nœud de talent
+            function createTalentNode(name, category, x, y, allNodes) {
+                const talentMap = document.querySelector('.talent-map-container');
+                const node = document.createElement('div');
+                node.className = 'talent-node';
+                node.style.backgroundColor = categoryColors[category];
+                node.style.left = `${x}px`;
+                node.style.top = `${y}px`;
+                node.dataset.category = category;
+                
+                // Positionner pour que le centre du nœud soit à la position spécifiée
+                node.style.transform = 'translate(-50%, -50%)';
+                
+                const icon = document.createElement('i');
+                icon.className = categoryIcons[category];
+                
+                const text = document.createElement('div');
+                text.textContent = name;
+                
+                node.appendChild(icon);
+                node.appendChild(text);
+                talentMap.appendChild(node);
+                
+                // Stocker les coordonnées pour les connexions
+                allNodes.push({ x: x, y: y, category: category });
+                
+                return node;
+            }
+            
+            // Créer une connexion entre deux points
+            function createConnection(x1, y1, x2, y2, color) {
+                const svg = document.getElementById('connections');
+                const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                line.setAttribute('x1', x1);
+                line.setAttribute('y1', y1);
+                line.setAttribute('x2', x2);
+                line.setAttribute('y2', y2);
+                line.setAttribute('class', 'connection-line');
+                line.setAttribute('stroke', color);
+                svg.appendChild(line);
+            }
+            
+            // Initialiser avec un profil par défaut
+            loadDemoProfile("tech");
+        });
+    </script>
+</body>
+</html>
